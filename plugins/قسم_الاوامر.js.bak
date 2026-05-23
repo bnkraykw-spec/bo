@@ -1,0 +1,96 @@
+import { prepareWAMessageMedia, generateWAMessageFromContent } from '@whiskeysockets/baileys';
+import { canLevelUp, xpRange } from '../lib/levelling.js';
+import { createHash } from 'crypto';
+import PhoneNumber from 'awesome-phonenumber';
+import moment from 'moment-timezone'; 
+
+function clockString(ms) {
+    let h = Math.floor(ms / 3600000);
+    let m = Math.floor(ms % 3600000 / 60000);
+    let s = Math.floor(ms % 60000 / 1000);
+    return [h, m, s].map(v => v.toString().padStart(2, '0')).join(':');
+}
+
+const handler = async (m, { conn, usedPrefix, text, isPrems }) => {
+    let d = new Date(new Date() + 3600000);
+    let locale = 'ar';
+    let _uptime = process.uptime() * 1000;
+    let uptime = clockString(_uptime);
+
+    let user = global.db.data.users[m.sender];
+    let name = conn.getName(m.sender);
+    let taguser = '@' + m.sender.split("@s.whatsapp.net")[0];
+
+    const snMessage = '*جارِ ﺗﺟﮬﻳز‌ القائمة*';
+    conn.fakeReply(m.chat, snMessage, '0@s.whatsapp.net', '𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛', 'status@broadcast');
+
+    await conn.sendMessage(m.chat, { react: { text: '❤️‍🩹', key: m.key } });
+
+    // رابط الصورة المطلوبة
+    const randomImage = '';
+    var messa = await prepareWAMessageMedia({ image: { url: randomImage } }, { upload: conn.waUploadToServer });
+
+    conn.relayMessage(m.chat, {
+        viewOnceMessage: {
+            message: {
+                interactiveMessage: {
+                    body: {
+                        text: `           
+◦ مرحبا بك ${taguser} 💀◈─🕷️〘𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛〙🕷️─◈`
+                    },
+                    footer: {
+                        text: '𝗕𝕪 𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛'
+                    },
+                    header: {
+                        title: '',
+                        hasMediaAttachment: true,
+                        imageMessage: messa.imageMessage,
+                    },
+                    nativeFlowMessage: {
+                        buttons: [
+                            {
+                                name: 'single_select',
+                                buttonParamsJson: JSON.stringify({
+                                    title: '『᯼ قائمة الأواﻣر 』',
+                                    sections: [
+                                        {
+                                            title: '❪🐣┊أقسام البوت المتوفرة┊🍡❫',
+                                                highlight_label: '𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛',
+                                                rows: [
+                                                    { header: '🤖', title: 'قسم الذكاء الاصطناعي', id: '.قسم_الذكاء' },
+                                                    { header: '🕌', title: 'القسم الديني', id: '.قسم_الدين' },
+                                                    { header: '🎮', title: 'قسم الألعاب', id: '.قسم_الألعاب' },
+                                                    { header: '🎭', title: 'قسم الترفيه', id: '.قسم_الترفيه' },
+                                                    { header: '👥', title: 'قسم الجروبات', id: '.قسم_الجروبات' },
+                                                    { header: '🛠️', title: 'قسم الأدوات', id: '.قسم_الادوات' },
+                                                    { header: '💻', title: 'قسم البرمجة', id: '.قسم_البرمجه' },
+                                                    { header: '🔄', title: 'قسم التحويل', id: '.قسم_التحويل' },
+                                                    { header: '📂', title: 'قسم الحفظ', id: '.قسم_الحفظ' },
+                                                    { header: '✨', title: 'قسم الزخرفة', id: '.قسم_الزخرفه' },
+                                                    { header: '📜', title: 'قسم الكلمات', id: '.قسم_الكلمات' },
+                                                    { header: '👨‍💻', title: 'قسم التطوير', id: '.قسم_التطوير' },
+                                                    { header: '👑', title: 'قسم المطور', id: '.قسم_المطور' }
+                                                ]
+                                        }
+                                    ]
+                                }),
+                                messageParamsJson: '𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛'
+                            },
+                            { name: "quick_reply", buttonParamsJson: "{\"display_text\":\"『 المطور👨🏻‍💻 』\",\"id\":\".المطور\"}" },
+                            {
+                                name: "cta_url",
+                                buttonParamsJson: "{\"display_text\":\"『 ﻗناﺗنا ﺗﻟﻳﺟراﻡ 𖤍 』\",\"url\":\"https://t.me/bot_Gojo\"}"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }, {});
+};
+
+handler.help = ['menu'];
+handler.tags = ['main'];
+handler.command = ['اوامر', 'الاوامر', 'menu', 'اوامرو','امر'];
+
+export default handler;

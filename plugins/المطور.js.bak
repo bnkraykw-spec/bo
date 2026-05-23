@@ -1,0 +1,54 @@
+// بواسطة: 𝑺𝑶𝑵𝑰𝑪 𝑬𝑳 𝑮𝑯𝑨𝑫𝑨𝑹
+
+let handler = async (m, { conn }) => {
+  let vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:𝑺𝑶𝑵𝑰𝑪 𝑬𝑳 𝑮𝑯𝑨𝑫𝑨𝑹
+ORG:𝑺𝑶𝑵𝑰𝑪 𝑬𝑳 𝑮𝑯𝑨𝑫𝑨𝑹
+TITLE:مطور البوت
+EMAIL;type=INTERNET:sonic@bot.com
+TEL;type=CELL;waid=201500813008:+201500813008
+X-WA-BIZ-NAME:𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛
+X-WA-BIZ-DESCRIPTION:بوت واتساب متطور
+END:VCARD`
+
+  let qkontak = {
+    key: {
+      fromMe: false,
+      participant: "0@s.whatsapp.net",
+      remoteJid: "status@broadcast"
+    },
+    message: {
+      contactMessage: {
+        displayName: "𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛",
+        vcard
+      }
+    }
+  }
+
+  await conn.sendMessage(
+    m.chat,
+    {
+      contacts: {
+        displayName: '𝑴𝒐𝒂𝒛 𝑴𝒐𝒅𝒛',
+        contacts: [{ vcard }]
+      },
+      contextInfo: {
+        externalAdReply: {
+          title: 'مطور البوت',
+          body: '𝑺𝑶𝑵𝑰𝑪 𝑬𝑳 𝑮𝑯𝑨𝑫𝑨𝑹',
+          thumbnailUrl: 'https://files.catbox.moe/rux9pa.jpg',
+          mediaType: 1,
+          renderLargerThumbnail: true
+        }
+      }
+    },
+    { quoted: qkontak }
+  )
+}
+
+handler.help = ['owner']
+handler.tags = ['info']
+handler.command = /^(owner|creator|المطورين|المطور|مطور|مطورك|مطوري|creador)$/i
+
+export default handler
